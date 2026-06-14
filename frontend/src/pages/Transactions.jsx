@@ -392,8 +392,8 @@ function Transactions() {
                 <th>#</th>
                 <th>Account Name</th>
                 <th>Account Code</th>
-                <th class="text-right">Debit ($)</th>
-                <th class="text-right">Credit ($)</th>
+                <th class="text-right">Debit (SDG)</th>
+                <th class="text-right">Credit ()</th>
                 <th>Description</th>
                </tr>
             </thead>
@@ -789,7 +789,7 @@ function Transactions() {
                       Total Debit
                     </dt>
                     <dd className="text-lg font-semibold text-green-600">
-                      ${summary.totals?.grandTotalDebit?.toLocaleString() || 0}
+                      {summary.totals?.grandTotalDebit?.toLocaleString() || 0}
                     </dd>
                   </dl>
                 </div>
@@ -808,7 +808,7 @@ function Transactions() {
                       Total Credit
                     </dt>
                     <dd className="text-lg font-semibold text-red-600">
-                      ${summary.totals?.grandTotalCredit?.toLocaleString() || 0}
+                      {summary.totals?.grandTotalCredit?.toLocaleString() || 0}
                     </dd>
                   </dl>
                 </div>
@@ -1029,10 +1029,10 @@ function Transactions() {
                       {transaction.Narration}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-green-600 text-right">
-                      ${transaction.TotDr?.toLocaleString()}
+                      {transaction.TotDr?.toLocaleString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-red-600 text-right">
-                      ${transaction.TotCr?.toLocaleString()}
+                      {transaction.TotCr?.toLocaleString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-center">
                       {getStatusBadge(transaction)}
@@ -1269,10 +1269,10 @@ function Transactions() {
                               {detail.LedgerCode}
                             </td>
                             <td className="px-4 py-2 text-sm text-green-600 text-right">
-                              ${detail.Debit?.toLocaleString()}
+                              {detail.Debit?.toLocaleString()}
                             </td>
                             <td className="px-4 py-2 text-sm text-red-600 text-right">
-                              ${detail.Credit?.toLocaleString()}
+                              {detail.Credit?.toLocaleString()}
                             </td>
                             <td className="px-4 py-2 text-sm text-gray-500">
                               {detail.Description || "-"}
@@ -1289,10 +1289,10 @@ function Transactions() {
                             Totals
                           </td>
                           <td className="px-4 py-2 text-sm font-bold text-green-700 text-right">
-                            ${selectedTransaction.TotDr?.toLocaleString()}
+                            {selectedTransaction.TotDr?.toLocaleString()}
                           </td>
                           <td className="px-4 py-2 text-sm font-bold text-red-700 text-right">
-                            ${selectedTransaction.TotCr?.toLocaleString()}
+                            {selectedTransaction.TotCr?.toLocaleString()}
                           </td>
                           <td></td>
                         </tr>

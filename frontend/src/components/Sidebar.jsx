@@ -16,14 +16,13 @@ import {
 } from "@heroicons/react/24/outline";
 
 const navigation = [
+  { name: "Dashboard", href: "/dashboard", icon: HomeIcon },
   {
     name: "Company Settings",
     href: "/company-settings",
     icon: BuildingOfficeIcon,
   },
-  { name: "Dashboard", href: "/", icon: HomeIcon },
   { name: "Group Hierarchy", href: "/group-hierarchy", icon: ViewColumnsIcon },
-  // { name: "Ledgers", href: "/ledgers", icon: BookOpenIcon },
   { name: "Voucher Entry", href: "/voucher-entry", icon: CurrencyDollarIcon },
   {
     name: "Voucher Types",
@@ -37,34 +36,10 @@ const navigation = [
   },
   { name: "Trial Balance", href: "/trial-balance", icon: ChartBarIcon },
   {
-    name: "Profit & Loss (IFRS)",
-    href: "/profit-loss-ifrs",
+    name: "Ledger Statement",
+    href: "/ledger-statement",
     icon: DocumentTextIcon,
   },
-  {
-    name: "Statement of Financial Position",
-    href: "/statement-of-financial-position",
-    icon: ScaleIcon,
-  },
-  {
-    name: "Statement of Cash Flows",
-    href: "/cash-flow-statement",
-    icon: ArrowPathIcon,
-  },
-  { name: "Profit & Loss", href: "/profit-loss", icon: DocumentTextIcon },
-  { name: "Balance Sheet", href: "/balance-sheet", icon: ScaleIcon },
-  { name: "Financial Years", href: "/financial-years", icon: CalendarIcon },
-  {
-    name: "Notes to Financials",
-    href: "/notes-to-financials",
-    icon: DocumentTextIcon,
-  },
-  {
-    name: "Financial Analysis",
-    href: "/financial-analysis",
-    icon: ChartBarIcon,
-  },
-  { name: "Audit Log", href: "/audit-log", icon: ClipboardDocumentListIcon },
 ];
 
 function Sidebar() {

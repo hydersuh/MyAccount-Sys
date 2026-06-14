@@ -22,7 +22,7 @@ function Login() {
             Accounting System Login
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
-            Demo credentials: admin / admin123
+            Please enter your username and password to sign in.   
           </p>
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>

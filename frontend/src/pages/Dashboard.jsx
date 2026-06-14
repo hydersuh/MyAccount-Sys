@@ -80,7 +80,7 @@ function Dashboard() {
                       {stat.name}
                     </dt>
                     <dd className="text-lg font-semibold text-gray-900">
-                      ${stat.value.toLocaleString()}
+                      {stat.value.toLocaleString()}
                     </dd>
                   </dl>
                 </div>
@@ -169,10 +169,10 @@ function Dashboard() {
                       {transaction.Narration}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-green-600">
-                      ${transaction.TotDr?.toLocaleString()}
+                      {transaction.TotDr?.toLocaleString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-red-600">
-                      ${transaction.TotCr?.toLocaleString()}
+                      {transaction.TotCr?.toLocaleString()}
                     </td>
                   </tr>
                 ))}

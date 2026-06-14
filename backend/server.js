@@ -12,6 +12,9 @@ import voucherRoutes from "./routes/vouchers.js";
 import transactionRoutes from "./routes/transactions.js";
 import reportRoutes from "./routes/reports.js";
 import companyRoutes from "./routes/company.js";
+import legerRoutes from "./routes/ledgers.js";
+import auditLogRoutes from "./routes/audit-log.js";
+import ifrsReports from "./routes/ifrsReports.js";
 
 // Get __dirname in ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -37,6 +40,9 @@ app.use("/api/vouchers", voucherRoutes);
 app.use("/api/transactions", transactionRoutes);
 app.use("/api/reports", reportRoutes);
 app.use("/api/company", companyRoutes);
+app.use("/api/ledgers", legerRoutes);
+app.use("/api/audit-log", auditLogRoutes);
+app.use("/api/ifrs-reports", ifrsReports);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

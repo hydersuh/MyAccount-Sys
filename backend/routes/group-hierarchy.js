@@ -1380,6 +1380,8 @@ router.post(
     body("LedgerName").notEmpty().trim(),
     body("OpeningBalance").optional().isFloat(),
     body("BalanceType").optional().isIn(["Dr", "Cr"]),
+    body("NormalSide").optional().isIn(["Dr", "Cr"]), // Added for frontend compatibility
+    body("OpeningBalanceType").optional().isIn(["Dr", "Cr"]), // Added for frontend compatibility
     body("Address").optional().trim(),
     body("ContactNo").optional().trim(),
     body("Email").optional().isEmail(),
@@ -1398,7 +1400,9 @@ router.post(
       SubGroupID,
       LedgerName,
       OpeningBalance = 0,
-      BalanceType = "Dr",
+      BalanceType,
+      NormalSide, // For frontend compatibility
+      OpeningBalanceType, // For frontend compatibility
       Address,
       ContactNo,
       Email,
@@ -1417,6 +1421,10 @@ router.post(
         return res.status(400).json({ error: "Invalid subgroup" });
       }
 
+      // Determine the actual balance type (prioritize BalanceType, then NormalSide, then OpeningBalanceType)
+      const finalBalanceType =
+        BalanceType || NormalSide || OpeningBalanceType || "Dr";
+
       // Generate code automatically
       const LedgerCode = await generateLedgerCode(db, SubGroupID);
 
@@ -1430,9 +1438,12 @@ router.post(
       }
 
       // Validate balance type matches group's normal side
-      if (subgroupExists.NormalSide !== BalanceType && OpeningBalance !== 0) {
+      if (
+        subgroupExists.NormalSide !== finalBalanceType &&
+        OpeningBalance !== 0
+      ) {
         return res.status(400).json({
-          error: `Opening balance type (${BalanceType}) does not match subgroup's normal side (${subgroupExists.NormalSide})`,
+          error: `Opening balance type (${finalBalanceType}) does not match subgroup's normal side (${subgroupExists.NormalSide})`,
         });
       }
 
@@ -1448,7 +1459,7 @@ router.post(
           LedgerName,
           LedgerCode,
           OpeningBalance,
-          BalanceType,
+          finalBalanceType,
           Address,
           ContactNo,
           Email,
@@ -1488,6 +1499,8 @@ router.put(
     body("LedgerName").optional().trim(),
     body("OpeningBalance").optional().isFloat(),
     body("BalanceType").optional().isIn(["Dr", "Cr"]),
+    body("NormalSide").optional().isIn(["Dr", "Cr"]), // Added for frontend compatibility
+    body("OpeningBalanceType").optional().isIn(["Dr", "Cr"]), // Added for frontend compatibility
     body("Address").optional().trim(),
     body("ContactNo").optional().trim(),
     body("Email").optional().isEmail(),
@@ -1515,7 +1528,6 @@ router.put(
         "SubGroupID",
         "LedgerName",
         "OpeningBalance",
-        "BalanceType",
         "Address",
         "ContactNo",
         "Email",
@@ -1529,6 +1541,18 @@ router.put(
           updates.push(`${field} = ?`);
           values.push(req.body[field]);
         }
+      }
+
+      // Handle BalanceType with compatibility for NormalSide and OpeningBalanceType
+      if (req.body.BalanceType !== undefined) {
+        updates.push("BalanceType = ?");
+        values.push(req.body.BalanceType);
+      } else if (req.body.NormalSide !== undefined) {
+        updates.push("BalanceType = ?");
+        values.push(req.body.NormalSide);
+      } else if (req.body.OpeningBalanceType !== undefined) {
+        updates.push("BalanceType = ?");
+        values.push(req.body.OpeningBalanceType);
       }
 
       if (req.body.IsActive !== undefined) {

@@ -197,10 +197,10 @@ CREATE TABLE IF NOT EXISTS Ledgers (
     CREATE TABLE IF NOT EXISTS EntryDetails ( 
       DetailID INTEGER PRIMARY KEY AUTOINCREMENT, 
       EntryID INTEGER NOT NULL REFERENCES JournalEntries(EntryID) ON DELETE CASCADE, 
-      AcNo INTEGER NOT NULL REFERENCES Ledgers(AcNo), 
+      LedgerID INTEGER NOT NULL REFERENCES Ledgers(LedgerID), 
       Debit DECIMAL(15,2) DEFAULT 0, 
       Credit DECIMAL(15,2) DEFAULT 0, 
-      CurrC VARCHAR(3) DEFAULT 'USD', 
+      CurrC VARCHAR(3) DEFAULT 'SDG', 
       CRate DECIMAL(10,4) DEFAULT 1, 
       ChequeID INTEGER, 
       Description TEXT, 
@@ -323,21 +323,21 @@ async function insertDefaultData(db) {
   `);
 
   // Insert default cash flow classifications
-  // await db.exec(`
-  //   INSERT OR IGNORE INTO CashFlowClassification (Category, SubCategory, LedgerPrefixPattern) VALUES
-  //   ('Operating', 'Receipts from Customers', 'Sales,Revenue,Service'),
-  //   ('Operating', 'Payments to Suppliers', 'Purchase,Inventory,Supplier'),
-  //   ('Operating', 'Payments to Employees', 'Salary,Wage,Employee'),
-  //   ('Operating', 'Other Operating Receipts', 'Rent Income,Commission,Interest Income'),
-  //   ('Operating', 'Other Operating Payments', 'Rent,Utilities,Insurance,Marketing'),
-  //   ('Investing', 'Purchase of PPE', 'Property,Plant,Equipment,Fixed Asset'),
-  //   ('Investing', 'Proceeds from Sale of PPE', 'Sale of Asset'),
-  //   ('Investing', 'Purchase of Investments', 'Investment,Securities'),
-  //   ('Financing', 'Proceeds from Loans', 'Loan Received,Borrowing'),
-  //   ('Financing', 'Repayment of Loans', 'Loan Repayment'),
-  //   ('Financing', 'Capital Contributions', 'Capital,Share'),
-  //   ('Financing', 'Dividends Paid', 'Dividend')
-  // `);
+  await db.exec(`
+    INSERT OR IGNORE INTO CashFlowClassification (Category, SubCategory, LedgerPrefixPattern) VALUES
+    ('Operating', 'Receipts from Customers', 'Sales,Revenue,Service'),
+    ('Operating', 'Payments to Suppliers', 'Purchase,Inventory,Supplier'),
+    ('Operating', 'Payments to Employees', 'Salary,Wage,Employee'),
+    ('Operating', 'Other Operating Receipts', 'Rent Income,Commission,Interest Income'),
+    ('Operating', 'Other Operating Payments', 'Rent,Utilities,Insurance,Marketing'),
+    ('Investing', 'Purchase of PPE', 'Property,Plant,Equipment,Fixed Asset'),
+    ('Investing', 'Proceeds from Sale of PPE', 'Sale of Asset'),
+    ('Investing', 'Purchase of Investments', 'Investment,Securities'),
+    ('Financing', 'Proceeds from Loans', 'Loan Received,Borrowing'),
+    ('Financing', 'Repayment of Loans', 'Loan Repayment'),
+    ('Financing', 'Capital Contributions', 'Capital,Share'),
+    ('Financing', 'Dividends Paid', 'Dividend')
+  `);
 
   // IFRS Disclosure Notes Template
   await db.exec(` 

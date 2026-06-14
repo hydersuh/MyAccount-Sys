@@ -142,7 +142,7 @@ function Ledgers() {
                             {ledger.AccName}
                           </td>
                           <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-right">
-                            ${ledger.OpeningBalance?.toLocaleString()}
+                            {ledger.OpeningBalance?.toLocaleString()}
                           </td>
                           <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                             {ledger.BalanceType}

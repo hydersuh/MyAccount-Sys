@@ -40,9 +40,11 @@ function CompanySettings() {
   const fetchSettings = async () => {
     try {
       const response = await api.get("/company/settings");
-      setSettings(response.data);
-      if (response.data.LogoUrl) {
-        setLogoPreview(response.data.LogoUrl);
+      // Convert camelCase from API to PascalCase for the form
+      const mappedData = mapCamelToPascal(response.data);
+      setSettings(mappedData);
+      if (response.data.logoUrl) {
+        setLogoPreview(response.data.logoUrl);
       }
     } catch (error) {
       console.error("Error fetching settings:", error);
@@ -52,10 +54,111 @@ function CompanySettings() {
     }
   };
 
+  // Convert camelCase (API) to PascalCase (Form)
+  const mapCamelToPascal = (data) => {
+    if (!data) return {};
+    return {
+      CompanyName: data.companyName || "",
+      LegalName: data.legalName || "",
+      Website: data.website || "",
+      Email: data.email || "",
+      Phone: data.phone || "",
+      Mobile: data.mobile || "",
+      AddressLine1: data.addressLine1 || "",
+      AddressLine2: data.addressLine2 || "",
+      City: data.city || "",
+      State: data.state || "",
+      PostalCode: data.postalCode || "",
+      Country: data.country || "India",
+      GSTIN: data.gstin || "",
+      PAN: data.pan || "",
+      TaxID: data.taxId || "",
+      RegistrationNumber: data.registrationNumber || "",
+      CIN: data.cin || "",
+      FinancialYearStart: data.financialYearStart || "04-01",
+      BankName: data.bankName || "",
+      BankAccountNumber: data.bankAccountNumber || "",
+      BankIFSC: data.bankIfsc || "",
+      BankBranch: data.bankBranch || "",
+      UPIVPA: data.upiVpa || "",
+      InvoicePrefix: data.invoicePrefix || "INV",
+      InvoiceStartingNumber: data.invoiceStartingNumber || 1,
+      CurrencyCode: data.currencyCode || "INR",
+      CurrencySymbol: data.currencySymbol || "₹",
+      DateFormat: data.dateFormat || "DD/MM/YYYY",
+      Language: data.language || "en",
+      TermsAndConditions: data.termsAndConditions || "",
+      FooterText: data.footerText || "",
+      Timezone: data.timezone || "Asia/Kolkata",
+    };
+  };
+
+  // Convert PascalCase (Form) to camelCase (API)
+  const mapPascalToCamel = (data) => {
+    return {
+      companyName: data.CompanyName,
+      legalName: data.LegalName,
+      website: data.Website,
+      email: data.Email,
+      phone: data.Phone,
+      mobile: data.Mobile,
+      addressLine1: data.AddressLine1,
+      addressLine2: data.AddressLine2,
+      city: data.City,
+      state: data.State,
+      postalCode: data.PostalCode,
+      country: data.Country,
+      gstin: data.GSTIN,
+      pan: data.PAN,
+      taxId: data.TaxID,
+      registrationNumber: data.RegistrationNumber,
+      cin: data.CIN,
+      financialYearStart: data.FinancialYearStart,
+      bankName: data.BankName,
+      bankAccountNumber: data.BankAccountNumber,
+      bankIfsc: data.BankIFSC,
+      bankBranch: data.BankBranch,
+      upiVpa: data.UPIVPA,
+      invoicePrefix: data.InvoicePrefix,
+      invoiceStartingNumber: data.InvoiceStartingNumber,
+      currencyCode: data.CurrencyCode,
+      currencySymbol: data.CurrencySymbol,
+      dateFormat: data.DateFormat,
+      language: data.Language,
+      termsAndConditions: data.TermsAndConditions,
+      footerText: data.FooterText,
+      timezone: data.Timezone,
+    };
+  };
+
   const handleSave = async () => {
+    // Validate required fields
+    if (!settings?.CompanyName?.trim()) {
+      toast.error("Company name is required");
+      return;
+    }
+
+    if (!settings?.Email?.trim()) {
+      toast.error("Email is required");
+      return;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (settings.Email && !emailRegex.test(settings.Email)) {
+      toast.error("Please enter a valid email address");
+      return;
+    }
+
     setSaving(true);
     try {
-      await api.put("/company/settings", settings);
+      // Convert to camelCase for API
+      const apiData = mapPascalToCamel(settings);
+
+      console.log("Sending to API:", apiData); // Debug log
+
+      const response = await api.put("/company/settings", apiData);
+
       toast.success("Company settings saved successfully");
 
       // Upload logo if selected
@@ -69,7 +172,13 @@ function CompanySettings() {
         setLogoFile(null);
       }
     } catch (error) {
-      toast.error(error.response?.data?.error || "Failed to save settings");
+      console.error("Save error:", error);
+      // Show detailed error message
+      const errorMessage =
+        error.response?.data?.message ||
+        error.response?.data?.error ||
+        "Failed to save settings";
+      toast.error(errorMessage);
     } finally {
       setSaving(false);
     }
@@ -80,6 +189,16 @@ function CompanySettings() {
     if (file) {
       if (file.size > 5 * 1024 * 1024) {
         toast.error("Logo size must be less than 5MB");
+        return;
+      }
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/webp",
+      ];
+      if (!allowedTypes.includes(file.type)) {
+        toast.error("Please upload a valid image file (JPEG, PNG, GIF, WEBP)");
         return;
       }
       setLogoFile(file);
@@ -144,13 +263,13 @@ function CompanySettings() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`
-                                group inline-flex items-center py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap
-                                ${
-                                  activeTab === tab.id
-                                    ? "border-indigo-500 text-indigo-600"
-                                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                                }
-                            `}
+                group inline-flex items-center py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap
+                ${
+                  activeTab === tab.id
+                    ? "border-indigo-500 text-indigo-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                }
+              `}
             >
               <tab.icon
                 className={`h-5 w-5 mr-2 ${activeTab === tab.id ? "text-indigo-500" : "text-gray-400"}`}
@@ -178,6 +297,7 @@ function CompanySettings() {
                     onChange={(e) => updateField("CompanyName", e.target.value)}
                     className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                     placeholder="Enter company name"
+                    required
                   />
                 </div>
                 <div>
@@ -206,7 +326,7 @@ function CompanySettings() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700">
-                    Email
+                    Email *
                   </label>
                   <input
                     type="email"
@@ -214,6 +334,7 @@ function CompanySettings() {
                     onChange={(e) => updateField("Email", e.target.value)}
                     className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
                     placeholder="contact@example.com"
+                    required
                   />
                 </div>
                 <div>
@@ -524,7 +645,7 @@ function CompanySettings() {
                     onChange={(e) =>
                       updateField(
                         "InvoiceStartingNumber",
-                        parseInt(e.target.value),
+                        parseInt(e.target.value) || 1,
                       )
                     }
                     className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"

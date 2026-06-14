@@ -40,7 +40,6 @@ function VoucherEntry() {
   const fetchLedgers = async () => {
     try {
       const response = await api.get("/vouchers/ledger");
-      // console.log("Ledgers fetched:", response.data); // Debug log
       setLedgers(response.data);
     } catch (error) {
       console.error("Error fetching ledgers:", error);
@@ -146,6 +145,11 @@ function VoucherEntry() {
   };
 
   const { totalDr, totalCr, diff } = calculateTotals();
+
+  // Sort ledgers alphabetically by name for better usability
+  const sortedLedgers = [...ledgers].sort((a, b) =>
+    a.LedgerName.localeCompare(b.LedgerName),
+  );
 
   return (
     <div className="max-w-7xl mx-auto">
@@ -264,14 +268,18 @@ function VoucherEntry() {
                           updateDetail(index, "LedgerID", e.target.value)
                         }
                         className="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                        size="1"
                       >
-                        <option value="">Select Ledger</option>
-                        {ledgers.map((ledger) => (
+                        <option value="">-- Select Ledger --</option>
+                        {sortedLedgers.map((ledger) => (
                           <option key={ledger.LedgerID} value={ledger.LedgerID}>
-                            {ledger.LedgerCode} - {ledger.LedgerName}
+                            {ledger.LedgerName} ({ledger.LedgerCode})
                           </option>
                         ))}
                       </select>
+                      <small className="text-xs text-gray-500 mt-1 block">
+                        Tip: Type first letter(s) to jump to ledger
+                      </small>
                     </td>
                     <td className="px-6 py-4">
                       <input
@@ -334,13 +342,13 @@ function VoucherEntry() {
                     colSpan="2"
                     className="px-6 py-4 text-right font-medium text-gray-900"
                   >
-                    Total Debit: ${totalDr.toLocaleString()}
+                    Total Debit: {totalDr.toLocaleString()}
                   </td>
                   <td
                     colSpan="2"
                     className="px-6 py-4 text-left font-medium text-gray-900"
                   >
-                    Total Credit: ${totalCr.toLocaleString()}
+                    Total Credit: {totalCr.toLocaleString()}
                   </td>
                   <td className="px-6 py-4"></td>
                 </tr>
@@ -351,7 +359,7 @@ function VoucherEntry() {
                       colSpan="5"
                       className="px-6 py-2 text-right text-sm text-red-600"
                     >
-                      Difference: ${Math.abs(diff).toLocaleString()}
+                      Difference: {Math.abs(diff).toLocaleString()}
                     </td>
                   </tr>
                 )}

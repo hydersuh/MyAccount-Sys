@@ -41,7 +41,7 @@ function GroupHierarchy() {
     GroupCode: "",
     SubGroupID: "",
     GroupID: "",
-    NormalSide: "Dr",
+    NormalSide: "", // Changed from "Dr" to empty string
     SubPrimID: "",
     IsActive: 1,
     // Ledger fields
@@ -183,7 +183,7 @@ function GroupHierarchy() {
             SubPrimID: parseInt(formData.SubPrimID),
             GroupName: formData.GroupName,
             GroupCode: formData.GroupCode,
-            NormalSide: formData.NormalSide,
+            NormalSide: formData.NormalSide || null, // Send null if empty
             Description: formData.Description,
             IsActive: formData.IsActive,
           };
@@ -196,7 +196,7 @@ function GroupHierarchy() {
             GroupID: parseInt(formData.GroupID),
             SubName: formData.SubName,
             SubCode: formData.SubCode,
-            NormalSide: formData.NormalSide,
+            NormalSide: formData.NormalSide || null, // Send null if empty
             Description: formData.Description,
             IsActive: formData.IsActive,
           };
@@ -211,7 +211,7 @@ function GroupHierarchy() {
             LedgerCode: formData.LedgerCode,
             OpeningBalance: parseFloat(formData.OpeningBalance) || 0,
             OpeningBalanceType: formData.OpeningBalanceType,
-            NormalSide: formData.NormalSide,
+            NormalSide: formData.NormalSide || null, // Send null if empty
             Description: formData.Description,
             IsActive: formData.IsActive,
           };
@@ -265,7 +265,7 @@ function GroupHierarchy() {
           SubPrimID: item.SubPrimID,
           GroupName: item.GroupName,
           GroupCode: item.GroupCode,
-          NormalSide: item.NormalSide || "Dr",
+          NormalSide: item.NormalSide || "", // Handle null/undefined
           Description: item.Description || "",
           IsActive: item.IsActive,
         });
@@ -275,7 +275,7 @@ function GroupHierarchy() {
           GroupID: item.GroupID,
           SubName: item.SubName,
           SubCode: item.SubCode,
-          NormalSide: item.NormalSide || "Dr",
+          NormalSide: item.NormalSide || "", // Handle null/undefined
           Description: item.Description || "",
           IsActive: item.IsActive,
         });
@@ -287,7 +287,7 @@ function GroupHierarchy() {
           LedgerCode: item.LedgerCode,
           OpeningBalance: item.OpeningBalance || 0,
           OpeningBalanceType: item.OpeningBalanceType || "Dr",
-          NormalSide: item.NormalSide || "Dr",
+          NormalSide: item.NormalSide || "", // Handle null/undefined
           Description: item.Description || "",
           IsActive: item.IsActive,
         });
@@ -338,7 +338,7 @@ function GroupHierarchy() {
       GroupCode: "",
       SubGroupID: "",
       GroupID: "",
-      NormalSide: "Dr",
+      NormalSide: "", // Changed from "Dr" to empty string
       SubPrimID: "",
       IsActive: 1,
       LedgerName: "",
@@ -570,11 +570,17 @@ function GroupHierarchy() {
                         {item.SubMainName}
                       </td>
                       <td className="px-6 py-4 text-sm">
-                        <span
-                          className={`px-2 py-1 text-xs rounded-full ${item.NormalSide === "Dr" ? "bg-blue-100 text-blue-800" : "bg-orange-100 text-orange-800"}`}
-                        >
-                          {item.NormalSide}
-                        </span>
+                        {item.NormalSide ? (
+                          <span
+                            className={`px-2 py-1 text-xs rounded-full ${item.NormalSide === "Dr" ? "bg-blue-100 text-blue-800" : "bg-orange-100 text-orange-800"}`}
+                          >
+                            {item.NormalSide}
+                          </span>
+                        ) : (
+                          <span className="px-2 py-1 text-xs text-gray-400">
+                            -
+                          </span>
+                        )}
                       </td>
                       <td className="px-6 py-4 text-sm text-gray-500">
                         {item.Description || "-"}
@@ -600,11 +606,17 @@ function GroupHierarchy() {
                         {item.GroupName}
                       </td>
                       <td className="px-6 py-4 text-sm">
-                        <span
-                          className={`px-2 py-1 text-xs rounded-full ${item.NormalSide === "Dr" ? "bg-blue-100 text-blue-800" : "bg-orange-100 text-orange-800"}`}
-                        >
-                          {item.NormalSide}
-                        </span>
+                        {item.NormalSide ? (
+                          <span
+                            className={`px-2 py-1 text-xs rounded-full ${item.NormalSide === "Dr" ? "bg-blue-100 text-blue-800" : "bg-orange-100 text-orange-800"}`}
+                          >
+                            {item.NormalSide}
+                          </span>
+                        ) : (
+                          <span className="px-2 py-1 text-xs text-gray-400">
+                            -
+                          </span>
+                        )}
                       </td>
                       <td className="px-6 py-4 text-sm text-gray-500">
                         {item.Description || "-"}
@@ -630,11 +642,17 @@ function GroupHierarchy() {
                         {item.SubGroupName}
                       </td>
                       <td className="px-6 py-4 text-sm">
-                        <span
-                          className={`px-2 py-1 text-xs rounded-full ${item.NormalSide === "Dr" ? "bg-blue-100 text-blue-800" : "bg-orange-100 text-orange-800"}`}
-                        >
-                          {item.NormalSide}
-                        </span>
+                        {item.NormalSide ? (
+                          <span
+                            className={`px-2 py-1 text-xs rounded-full ${item.NormalSide === "Dr" ? "bg-blue-100 text-blue-800" : "bg-orange-100 text-orange-800"}`}
+                          >
+                            {item.NormalSide}
+                          </span>
+                        ) : (
+                          <span className="px-2 py-1 text-xs text-gray-400">
+                            -
+                          </span>
+                        )}
                       </td>
                       <td className="px-6 py-4 text-sm">
                         <span
@@ -863,7 +881,7 @@ function GroupHierarchy() {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700">
-                Normal Side *
+                Normal Side (Optional)
               </label>
               <select
                 value={formData.NormalSide}
@@ -872,9 +890,13 @@ function GroupHierarchy() {
                 }
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
               >
+                <option value="">Not Specified</option>
                 <option value="Dr">Debit (Dr)</option>
                 <option value="Cr">Credit (Cr)</option>
               </select>
+              <p className="mt-1 text-xs text-gray-500">
+                Optional field - leave empty if not applicable
+              </p>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700">
@@ -948,7 +970,7 @@ function GroupHierarchy() {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700">
-                Normal Side *
+                Normal Side (Optional)
               </label>
               <select
                 value={formData.NormalSide}
@@ -957,9 +979,13 @@ function GroupHierarchy() {
                 }
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
               >
+                <option value="">Not Specified</option>
                 <option value="Dr">Debit (Dr)</option>
                 <option value="Cr">Credit (Cr)</option>
               </select>
+              <p className="mt-1 text-xs text-gray-500">
+                Optional field - leave empty if not applicable
+              </p>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700">
@@ -1033,7 +1059,7 @@ function GroupHierarchy() {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700">
-                Normal Side *
+                Normal Side (Optional)
               </label>
               <select
                 value={formData.NormalSide}
@@ -1042,9 +1068,13 @@ function GroupHierarchy() {
                 }
                 className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
               >
+                <option value="">Not Specified</option>
                 <option value="Dr">Debit (Dr)</option>
                 <option value="Cr">Credit (Cr)</option>
               </select>
+              <p className="mt-1 text-xs text-gray-500">
+                Optional field - leave empty if not applicable
+              </p>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700">
